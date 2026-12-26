@@ -9,15 +9,15 @@ flow:
     - id: start
       description: Webhook trigger that begins the APL process
       ui:
-        x: 40
-        y: 58
+        x: 126
+        y: 40
       type: webhook
       next: scan_ticket
     - id: scan_ticket
       description: Scan uploaded ticket and extract information
       ui:
-        x: 156
-        y: 40
+        x: 40
+        y: 156
       type: agent
       profile: abada.agent/v1
       model: gemini-3.6-flash
@@ -49,8 +49,8 @@ flow:
     - id: manual_processing
       description: Manually enter ticket information if AI confidence is low
       ui:
-        x: 618
-        y: 108
+        x: 176
+        y: 398
       type: human-input
       assignees:
         - operators
@@ -59,21 +59,21 @@ flow:
     - id: store_ticket_info
       description: Send ticket details to backend app for storage
       ui:
-        x: 906
-        y: 78
+        x: 112
+        y: 550
       type: engine-task
       service: backend_ticket_storage
       next: message
     - id: end_process
       description: End of ticket processing workflow
       ui:
-        x: 1322
-        y: 96
+        x: 198
+        y: 818
       type: end
     - id: message
       ui:
-        x: 1194
-        y: 96
+        x: 198
+        y: 702
       type: message-catch
       message: InfoSavedCallback
       next: end_process
