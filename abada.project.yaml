@@ -12,7 +12,7 @@ documents:
     fingerprint: "sha256:0975c7dc260472915ad189d2412523d518f5cfc12b0ba869b7c28d0dc457def6"
   "processes/fly-ticket-processing.apl.yaml":
     key: "fly_ticket_processing"
-    fingerprint: "sha256:1a70ab9936b315a6c3798a271a9f55001a76ecea03a407b41d431a3a270dcfff"
+    fingerprint: "sha256:20f54296ae289b8cef1616f3f2960c551d6009ce279d5902560744dfa340a405"
   "processes/lead-triage.apl.yaml":
     key: "lead_triage"
     description: "Gemini classification, deterministic routing, human review and local system adapters."
