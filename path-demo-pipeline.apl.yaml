@@ -1,0 +1,126 @@
+version: abada.io/v1
+metadata:
+  owner: studio-user
+  key: path_demo_pipeline
+  name: Path demo - order pipeline
+  category: custom
+flow:
+  entry: request
+  nodes:
+    - id: request
+      description: Order received
+      ui:
+        x: 40
+        y: 151
+      type: webhook
+      next: accept
+    - id: accept
+      description: Accept the order
+      ui:
+        x: 156
+        y: 133
+      type: human-input
+      assignees:
+        - customers
+      next: enrich
+    - id: enrich
+      description: Enrich the order
+      ui:
+        x: 444
+        y: 133
+      type: script
+      script: |
+        variables.put('enriched', true);
+      format: javascript
+      next: route
+    - id: route
+      description: Large order?
+      ui:
+        x: 732
+        y: 147
+      type: condition
+      rules:
+        - if: amount >= 1000
+          then: checks
+        - else: review
+          then: review
+    - id: checks
+      description: Run checks
+      ui:
+        x: 1048
+        y: 114
+      type: parallel
+      branches:
+        - stock
+        - pricing
+    - id: stock
+      description: Reserve stock
+      ui:
+        x: 1172
+        y: 40
+      type: script
+      script: |
+        variables.put('reserved', true);
+      format: javascript
+      next: checked
+    - id: pricing
+      description: Price the order
+      ui:
+        x: 1172
+        y: 160
+      type: script
+      script: |
+        variables.put('priced', true);
+      format: javascript
+      next: checked
+    - id: checked
+      description: Checks done
+      ui:
+        x: 1460
+        y: 114
+      type: parallel
+      next: review
+    - id: review
+      description: Review the order
+      ui:
+        x: 1584
+        y: 133
+      type: human-input
+      assignees:
+        - customers
+      next: invoice
+    - id: invoice
+      description: Issue the invoice
+      ui:
+        x: 1872
+        y: 133
+      type: script
+      script: |
+        variables.put('invoiced', true);
+      format: javascript
+      next: notify
+    - id: notify
+      description: Notify the customer
+      ui:
+        x: 2160
+        y: 133
+      type: script
+      script: |
+        variables.put('notified', true);
+      format: javascript
+      next: ship
+    - id: ship
+      description: Ship the order
+      ui:
+        x: 2448
+        y: 133
+      type: human-input
+      assignees:
+        - customers
+      next: done
+    - id: done
+      description: Shipped
+      ui:
+        x: 2736
+        y: 151
+      type: end

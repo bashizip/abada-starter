@@ -1,0 +1,102 @@
+{
+  "title": "form-1",
+  "fields": [
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Website"
+    },
+    {
+      "id": "radio",
+      "type": "radio",
+      "label": "Option",
+      "options": [
+        "Option 1",
+        "Option 2"
+      ]
+    },
+    {
+      "id": "file",
+      "type": "file",
+      "label": "File"
+    },
+    {
+      "id": "select",
+      "type": "select",
+      "label": "Choice",
+      "options": [
+        "Option 1",
+        "Option 2"
+      ]
+    },
+    {
+      "id": "checkbox_group",
+      "type": "checkbox-group",
+      "label": "Checklist",
+      "options": [
+        "Option 1",
+        "Option 2"
+      ],
+      "required": true
+    },
+    {
+      "id": "checkbox_group_2",
+      "type": "checkbox-group",
+      "label": "Checklist",
+      "options": [
+        "Option 1",
+        "Option 2"
+      ]
+    }
+  ],
+  "layout": {
+    "sections": [
+      {
+        "id": "main",
+        "title": "",
+        "rows": [
+          [
+            {
+              "field": "url",
+              "span": 1
+            }
+          ],
+          [
+            {
+              "field": "radio",
+              "span": 4
+            }
+          ],
+          [
+            {
+              "field": "checkbox_group_2",
+              "span": 4
+            }
+          ],
+          [
+            {
+              "field": "file",
+              "span": 2
+            },
+            {
+              "field": "checkbox_group",
+              "span": 1
+            }
+          ]
+        ]
+      },
+      {
+        "id": "section_2",
+        "title": "New section",
+        "rows": [
+          [
+            {
+              "field": "select",
+              "span": 1
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Senior Lead Review",
+  "description": "Confirm the governed routing decision before local CRM synchronization.",
+  "fields": [
+    {
+      "id": "reviewDecision",
+      "type": "select",
+      "label": "Decision",
+      "required": true,
+      "options": [
+        "approve",
+        "reject"
+      ]
+    },
+    {
+      "id": "reviewNotes",
+      "type": "textarea",
+      "label": "Review notes",
+      "required": false
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email"
+    },
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Website"
+    }
+  ],
+  "layout": {
+    "sections": [
+      {
+        "id": "main",
+        "title": "",
+        "rows": [
+          [
+            {
+              "field": "reviewDecision",
+              "span": 1
+            },
+            {
+              "field": "email",
+              "span": 1
+            },
+            {
+              "field": "url",
+              "span": 2
+            }
+          ],
+          [
+            {
+              "field": "reviewNotes",
+              "span": 4
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Ticket Details",
+  "fields": [
+    {
+      "id": "companyName",
+      "type": "string",
+      "label": "Company Name",
+      "required": true
+    },
+    {
+      "id": "DateOfFlight",
+      "type": "datetime",
+      "label": "Date of Flight",
+      "required": true
+    },
+    {
+      "id": "dateOfArrival",
+      "type": "datetime",
+      "label": "Date of Arrival",
+      "required": true
+    },
+    {
+      "id": "string_2",
+      "type": "string",
+      "label": "Full Name",
+      "required": true
+    },
+    {
+      "id": "string",
+      "type": "string",
+      "label": "Ticket Number",
+      "required": true,
+      "minLength": 5,
+      "maxLength": 20,
+      "placeholder": ".../...../.........."
+    }
+  ],
+  "layout": {
+    "sections": [
+      {
+        "id": "main",
+        "title": "Voyager",
+        "rows": [
+          [
+            {
+              "field": "string_2",
+              "span": 2
+            }
+          ],
+          [
+            {
+              "field": "DateOfFlight",
+              "span": 1
+            },
+            {
+              "field": "dateOfArrival",
+              "span": 1
+            }
+          ]
+        ]
+      },
+      {
+        "id": "section_2",
+        "title": "Flight",
+        "rows": [
+          [
+            {
+              "field": "companyName",
+              "span": 2
+            }
+          ],
+          [
+            {
+              "field": "string",
+              "span": 2
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

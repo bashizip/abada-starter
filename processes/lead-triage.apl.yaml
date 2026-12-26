@@ -1,0 +1,140 @@
+version: abada.io/v1
+metadata:
+  owner: sales-operations
+  key: lead_triage
+  name: AI Lead Triage
+  category: sales
+flow:
+  entry: receive-lead
+  nodes:
+    - id: receive-lead
+      description: Receive a new sales lead
+      ui:
+        x: 284
+        y: 40
+      type: webhook
+      next: analyze-lead
+    - id: analyze-lead
+      description: Analyze the lead with Gemini
+      ui:
+        x: 198
+        y: 156
+      type: agent
+      profile: abada.agent/v1
+      model: gemini-3.6-flash
+      prompt: >
+        You are a sales-operations classifier. Use only the supplied lead
+        object.
+
+        Apply these deterministic thresholds:
+
+        - HIGH: annualBudgetUsd >= 100000 and purchaseTimeframeDays <= 90.
+
+        - MEDIUM: annualBudgetUsd >= 25000 or companyEmployees >= 100.
+
+        - LOW: every other lead.
+
+        Return only one JSON object with exactly these fields:
+
+        {"priority":"HIGH|MEDIUM|LOW","reason":"one concise
+        sentence","_confidence":95}
+
+        _confidence must be a number from 0 to 100. Do not add markdown fences.
+      inputs:
+        lead: ${lead}
+      result_variable: triage
+      output_schema:
+        type: object
+        required:
+          - priority
+          - reason
+          - _confidence
+        properties:
+          priority:
+            type: string
+            enum:
+              - HIGH
+              - MEDIUM
+              - LOW
+          reason:
+            type: string
+          _confidence:
+            type: number
+      confidence_threshold: 70
+      temperature: 0
+      max_tokens: 2048
+      timeout_ms: 60000
+      max_attempts: 3
+      retry_backoff_ms: 2000
+      on_low_confidence: senior-sales-review
+      on_invalid_output: senior-sales-review
+      next: priority-policy
+    - id: priority-policy
+      description: Apply the governed lead-routing policy
+      ui:
+        x: 198
+        y: 308
+      type: decision-table
+      decisionKey: LEAD_PRIORITY_POLICY_V1
+      hitPolicy: FIRST
+      inputs:
+        priority: ${triage.priority}
+      rules:
+        - when: priority == 'HIGH'
+          then:
+            route: HIGH
+            action: SENIOR_REVIEW
+        - when: priority == 'MEDIUM'
+          then:
+            route: MEDIUM
+            action: CRM_FOLLOW_UP
+        - otherwise:
+            then:
+              route: LOW
+              action: NURTURE
+      next: route-lead
+    - id: route-lead
+      description: Route using the deterministic policy result
+      ui:
+        x: 280
+        y: 460
+      type: condition
+      rules:
+        - if: ${route == 'HIGH'}
+          then: senior-sales-review
+        - if: ${route == 'MEDIUM'}
+          then: sync-crm
+        - else: enqueue-nurture
+          then: enqueue-nurture
+    - id: senior-sales-review
+      description: Senior sales review
+      ui:
+        x: 441
+        y: 674
+      type: human-input
+      assignees:
+        - lead-triage-human-reviewer
+      formKey: lead-triage-review
+      next: sync-crm
+    - id: sync-crm
+      description: Synchronize the qualified lead
+      ui:
+        x: 296
+        y: 826
+      type: engine-task
+      service: demo.crm.upsert
+      next: done
+    - id: enqueue-nurture
+      description: Enqueue the lead for nurturing
+      ui:
+        x: 40
+        y: 826
+      type: engine-task
+      service: demo.nurture.enqueue
+      next: done
+    - id: done
+      description: Lead triage completed
+      ui:
+        x: 205
+        y: 978
+      type: end

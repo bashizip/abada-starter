@@ -1,0 +1,26 @@
+{
+  "title": "New form",
+  "fields": [
+    {
+      "id": "string",
+      "type": "string",
+      "label": "Text"
+    }
+  ],
+  "layout": {
+    "sections": [
+      {
+        "id": "main",
+        "title": "",
+        "rows": [
+          [
+            {
+              "field": "string",
+              "span": 2
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

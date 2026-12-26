@@ -1,0 +1,44 @@
+# Abada project. Written by Studio on export; keep it next to the project files.
+# Fingerprints record each file as exported, so an import never overwrites
+# a change made in Studio since then.
+format: "abada-project/v1"
+name: "Abada Starter"
+description: "A local, non-sensitive workspace demonstrating governed AI lead triage."
+folders: []
+documents:
+  "path-demo-pipeline.apl.yaml":
+    key: "path_demo_pipeline"
+    description: "Path demo - order pipeline"
+    fingerprint: "sha256:0975c7dc260472915ad189d2412523d518f5cfc12b0ba869b7c28d0dc457def6"
+  "processes/fly-ticket-processing.apl.yaml":
+    key: "fly_ticket_processing"
+    fingerprint: "sha256:1a70ab9936b315a6c3798a271a9f55001a76ecea03a407b41d431a3a270dcfff"
+  "processes/lead-triage.apl.yaml":
+    key: "lead_triage"
+    description: "Gemini classification, deterministic routing, human review and local system adapters."
+    fingerprint: "sha256:e90971f0e7821a2d4c83a0d6715456f62fe2415c5dc6746884b62aa372f2e0b7"
+  "s4-incident-demo.apl.yaml":
+    key: "s4_incident_demo"
+    description: "S4 check"
+    fingerprint: "sha256:39c3a444d88d9f06b0f030c6e69e0a6491da8107e5c57b1e1e00a374b6709b5e"
+  "s5-trail-demo.apl.yaml":
+    key: "s5_trail_demo"
+    description: "M5 S5 live audit trail demo"
+    fingerprint: "sha256:53a3f86a4b0ead95adf09523cda37ccc8f4c130effb98d308070e66384e4afe0"
+resources:
+  "forms/form-1.json":
+    kind: "FORM"
+    contentType: "application/json"
+    fingerprint: "sha256:352888bbd8181f59b1e4094f8a8c4a5116b23a3ea7977247beb5d1fe0b476163"
+  "forms/lead-triage-review.json":
+    kind: "FORM"
+    contentType: "application/json"
+    fingerprint: "sha256:813bc94cb899a19c251ba93acd9a88056aa77b94d97cc1c120a7fb2ce3ae5a2c"
+  "forms/new-form.json":
+    kind: "FORM"
+    contentType: "application/json"
+    fingerprint: "sha256:4096e04f03324e4d812458e895ab648fd2bcf6ed905012690d1f30d826b565ad"
+  "forms/ticket-details.json":
+    kind: "FORM"
+    contentType: "application/json"
+    fingerprint: "sha256:da6599f165b6c9f7cdc752d0cf7ca87a529f6e2cf91aaec4cea9cd08eeb01656"

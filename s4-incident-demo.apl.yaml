@@ -1,0 +1,44 @@
+version: abada.io/v1
+metadata:
+  owner: studio-user
+  key: s4_incident_demo
+  name: S4 incident demo
+  category: custom
+flow:
+  entry: start
+  nodes:
+    - id: start
+      ui:
+        x: 10
+        y: -196
+      type: webhook
+      next: prepare
+    - id: prepare
+      ui:
+        x: 126
+        y: -214
+      type: engine-task
+      service: s4-prepare
+      next: charge
+      title: Prepare order
+    - id: charge
+      ui:
+        x: 414
+        y: -214
+      type: engine-task
+      service: s4-charge
+      next: notify
+      title: Charge card
+    - id: notify
+      ui:
+        x: 702
+        y: -214
+      type: engine-task
+      service: s4-notify
+      next: done
+      title: Notify customer
+    - id: done
+      ui:
+        x: 990
+        y: -196
+      type: end

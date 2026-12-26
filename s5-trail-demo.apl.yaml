@@ -1,0 +1,105 @@
+version: abada.io/v1
+metadata:
+  owner: studio-user
+  key: s5_trail_demo
+  name: S5 trail demo
+  category: custom
+flow:
+  entry: start
+  nodes:
+    - id: start
+      ui:
+        x: -53
+        y: 40
+      type: webhook
+      next: enrich
+    - id: enrich
+      description: Derive the order tier
+      ui:
+        x: -139
+        y: 156
+      type: script
+      script: |
+        variables.put('tier', variables.amount >= 1000 ? 'large' : 'small');
+      format: javascript
+      next: risk
+    - id: risk
+      ui:
+        x: -131
+        y: 308
+      type: decision-table
+      decisionKey: S5_RISK
+      hitPolicy: FIRST
+      inputs:
+        amount: ""
+      rules:
+        - when: amount >= 5000
+          then:
+            risk: high
+        - when: amount >= 1000
+          then:
+            risk: medium
+        - otherwise:
+            then:
+              risk: low
+      next: checks
+    - id: checks
+      ui:
+        x: -57
+        y: 460
+      type: parallel
+      branches:
+        - stock
+        - pricing
+    - id: stock
+      ui:
+        x: -267
+        y: 584
+      type: script
+      script: |
+        variables.put('stockOk', true);
+      format: javascript
+      next: checked
+    - id: pricing
+      ui:
+        x: -11
+        y: 584
+      type: script
+      script: |
+        variables.put('priceOk', true);
+      format: javascript
+      next: checked
+    - id: checked
+      ui:
+        x: -57
+        y: 736
+      type: parallel
+      next: review
+    - id: review
+      description: Review the order
+      ui:
+        x: -139
+        y: 860
+      type: human-input
+      assignees:
+        - abada-task-user
+      outcomes:
+        approve:
+          next: archive
+        reject:
+          next: done
+          comment: required
+    - id: archive
+      ui:
+        x: -74
+        y: 1102
+      type: script
+      script: |
+        variables.put('archived', true);
+      format: javascript
+      next: done
+    - id: done
+      ui:
+        x: -53
+        y: 1254
+      type: end
